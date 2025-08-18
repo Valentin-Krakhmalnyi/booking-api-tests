@@ -27,4 +27,11 @@ app.listen(PORT, () => {
 app.get('/', (_, res) => {
     res.status(200).send('OK');
   });
+  app.get('/booking/:id', (req, res) => {
+    const { id } = req.params;
+    if (id === '123') {
+      return res.json({ bookingId: 123, hotelId: 1, guestName: 'Valentin' });
+    }
+    res.status(404).json({ error: 'Booking not found' });
+  });
   
